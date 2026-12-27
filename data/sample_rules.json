@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {"type": "not_null", "column": "email", "weight": 2},
+    {"type": "unique", "column": "order_id", "weight": 2},
+    {"type": "value_range", "column": "amount", "min": 0, "max": 10000},
+    {"type": "regex", "column": "email", "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"},
+    {"type": "allowed_values", "column": "status", "values": ["paid", "shipped", "refunded", "cancelled"]},
+    {"type": "row_count", "min": 1},
+    {"type": "mean_bounds", "column": "amount", "min": 0, "max": 500}
+  ]
+}
